@@ -1,0 +1,11 @@
+{
+  "id": "LanMultiplayer",
+  "name": "LAN Multiplayer",
+  "author": "naxalker",
+  "description": "Multiplayer over a local network (or VPN) by IP address. Every player needs this mod.",
+  "version": "1.0.0",
+  "has_dll": true,
+  "has_pck": false,
+  "affects_gameplay": false,
+  "min_game_version": "0.111.0"
+}
