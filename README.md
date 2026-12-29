@@ -14,8 +14,6 @@ Extract the zip from Releases into the game folder. Every player needs the mod a
 - **Join:** Multiplayer → **Join** → enter the host's IP address on the right.
 - **Continue a run:** the host clicks **LAN: Host from Save**, and the others join as usual.
 
-If you cannot connect, allow the game in Windows Firewall on the host's computer.
-
 ![Join panel](screenshots/join.png)
 
 ## Build

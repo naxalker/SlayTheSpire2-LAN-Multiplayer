@@ -1,7 +1,6 @@
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
-using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Platform;
 using MegaCrit.Sts2.Core.Platform.Steam;
@@ -94,6 +93,4 @@ public static class Lan
             return null;
         }
     }
-
-    public static string Text(string en, string ru) => LocManager.Instance?.Language == "rus" ? ru : en;
 }

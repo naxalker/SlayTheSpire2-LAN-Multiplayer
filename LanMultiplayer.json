@@ -3,7 +3,7 @@
   "name": "LAN Multiplayer",
   "author": "naxalker",
   "description": "Co-op over a local network by IP address. Every player needs this mod.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "has_dll": true,
   "has_pck": false,
   "affects_gameplay": false,

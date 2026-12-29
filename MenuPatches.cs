@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Localization.Fonts;
 using System.Reflection;
 using Godot;
 using HarmonyLib;
@@ -143,9 +144,7 @@ internal static class MultiplayerMenuPatch
         var port = LanConfig.Current.HostPort;
         if (Lan.IsPortFree(port))
             return true;
-        Popup(Lan.Text(
-            $"UDP port {port} is already in use. Close the other program (or the second copy of the game) and try again.",
-            $"UDP-порт {port} уже занят. Закройте другую программу (или вторую копию игры) и попробуйте снова."));
+        Popup(string.Format(Texts.Current.PortBusy, port));
         return false;
     }
 
@@ -192,15 +191,15 @@ internal static class JoinScreenPatch
         rows.AddThemeConstantOverride("separation", 12);
         panel.AddChild(rows);
 
-        rows.AddChild(LanUi.Label(font, Lan.Text("LAN game", "Игра по LAN"), 32, LanUi.Gold));
-        rows.AddChild(LanUi.Label(font, Lan.Text("Your name", "Ваше имя"), 22, LanUi.Cream));
+        rows.AddChild(LanUi.Label(font, Texts.Current.Title, 32, LanUi.Gold));
+        rows.AddChild(LanUi.Label(font, Texts.Current.YourName, 22, LanUi.Cream));
         var name = LanUi.Input(font, LanConfig.LocalName, "");
         name.MaxLength = LanConfig.MaxNameLength;
         rows.AddChild(name);
-        rows.AddChild(LanUi.Label(font, Lan.Text("Host IP address", "IP-адрес хоста"), 22, LanUi.Cream));
+        rows.AddChild(LanUi.Label(font, Texts.Current.HostAddress, 22, LanUi.Cream));
         var address = LanUi.Input(font, LanConfig.Current.LastAddress, "192.168.0.10");
         rows.AddChild(address);
-        var join = LanUi.Button(font, Lan.Text("Join", "Подключиться"), 26);
+        var join = LanUi.Button(font, Texts.Current.Join, 26);
         rows.AddChild(join);
         var status = LanUi.Label(font, "", 20, new Color(1f, 0.45f, 0.4f));
         status.AutowrapMode = TextServer.AutowrapMode.WordSmart;
@@ -233,7 +232,7 @@ internal static class JoinScreenPatch
         status.Text = "";
         if (!Lan.TryParseAddress(address.Text, out var host, out var port))
         {
-            status.Text = Lan.Text("Enter an address like 192.168.0.10", "Введите адрес вида 192.168.0.10");
+            status.Text = Texts.Current.BadAddress;
             return;
         }
 
@@ -245,7 +244,7 @@ internal static class JoinScreenPatch
                 return;
             if (ip == null)
             {
-                status.Text = Lan.Text("No computer with this name was found", "Компьютер с таким именем не найден");
+                status.Text = Texts.Current.NotFound;
                 return;
             }
 
@@ -297,7 +296,7 @@ internal static class HostAddressPatch
 
         var font = GD.Load<Font>("res://themes/kreon_bold_glyph_space_one.tres");
         var rows = new VBoxContainer { Name = NodeName };
-        rows.AddChild(LanUi.Label(font, Lan.Text("LAN address (click to copy)", "LAN-адрес (клик — копировать)"), 20, LanUi.Cream));
+        rows.AddChild(LanUi.Label(font, Texts.Current.LobbyAddress, 20, LanUi.Cream));
         foreach (var ip in Lan.LocalAddresses().Take(4))
         {
             var port = LanConfig.Current.HostPort;
@@ -330,6 +329,7 @@ internal static class LanUi
     {
         var label = new Label { Text = text, HorizontalAlignment = HorizontalAlignment.Center };
         label.AddThemeFontOverride("font", font);
+        label.ApplyLocaleFontSubstitution(FontType.Bold, "font");
         label.AddThemeFontSizeOverride("font_size", size);
         label.AddThemeColorOverride("font_color", color);
         return label;
@@ -343,6 +343,7 @@ internal static class LanUi
             CustomMinimumSize = new Vector2(0, 48), FocusMode = Control.FocusModeEnum.All
         };
         input.AddThemeFontOverride("font", font);
+        input.ApplyLocaleFontSubstitution(FontType.Bold, "font");
         input.AddThemeFontSizeOverride("font_size", 24);
         input.AddThemeStyleboxOverride("normal", Box(new Color(0f, 0f, 0f, 0.45f), 8));
         return input;
@@ -352,6 +353,7 @@ internal static class LanUi
     {
         var button = new Button { Text = text };
         button.AddThemeFontOverride("font", font);
+        button.ApplyLocaleFontSubstitution(FontType.Bold, "font");
         button.AddThemeFontSizeOverride("font_size", size);
         button.AddThemeColorOverride("font_color", Cream);
         button.AddThemeStyleboxOverride("normal", Box(new Color(0.16f, 0.36f, 0.42f, 0.95f), 8));
