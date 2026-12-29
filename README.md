@@ -6,7 +6,7 @@ Play co-op over a local network by IP address. Up to 4 players.
 
 ## Install
 
-Extract the zip from Releases into `<game folder>/mods/`. Every player needs the mod and the same game version (made for 0.111.1).
+Extract the zip from Releases into the game folder. Every player needs the mod and the same game version (made for 0.111.1).
 
 ## Play
 
