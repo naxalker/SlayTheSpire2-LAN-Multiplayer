@@ -10,6 +10,12 @@ Play co-op over a local network by IP address, without Steam lobbies. A VPN such
 
 Made for game version **0.111.1**. Game updates may break the mod.
 
+![Two players in combat](screenshots/combat.png)
+
+| Host lobby | Join panel |
+| --- | --- |
+| ![Lobby with the LAN address](screenshots/lobby.png) | ![LAN game panel](screenshots/join.png) |
+
 ## Install
 
 Every player needs the mod and the same game version.
